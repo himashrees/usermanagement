@@ -1,26 +1,24 @@
-import apiClient from "../utils/apiConfig";
+import { apiClient } from '../utils/apiConfig';
 
-const BASE_URL = "/api/employees";
+const EMPLOYEE_API = '/api/employees';
 
 const employeeService = {
 
-  // Get all employees
   getAllEmployees: async () => {
-    const response = await apiClient.get(BASE_URL);
+    const response = await apiClient.get(EMPLOYEE_API);
     return response.data;
   },
 
-  // Create employee
-  createEmployee: async (employeeData) => {
-    const response = await apiClient.post(BASE_URL, employeeData);
+  createEmployee: async (employee) => {
+    const response = await apiClient.post(EMPLOYEE_API, employee);
     return response.data;
   },
 
-  // Delete employee
   deleteEmployee: async (id) => {
-    const response = await apiClient.delete(`${BASE_URL}/${id}`);
+    const response = await apiClient.delete(`${EMPLOYEE_API}/${id}`);
     return response.data;
-  }
+  },
+
 };
 
 export default employeeService;

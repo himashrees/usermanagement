@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import employeeService from "../services/employeeServicemployeeService";
+import employeeService from "../services/employeeService";
 
 function EmployeeList() {
 
